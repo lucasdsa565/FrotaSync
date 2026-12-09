@@ -1,0 +1,35 @@
+@page
+@model FrotaSync.Pages.MotoristaPages.DeleteModel
+
+@{
+	ViewData["Title"] = "Excluir motorista";
+}
+
+<div class="container py-4">
+	<div class="mb-4">
+		<span class="text-uppercase text-secondary fw-semibold small">Gestão de frota</span>
+		<h1 class="h3 fw-bold mb-1">Excluir motorista</h1>
+		<p class="text-secondary mb-0">Confira os dados antes de confirmar a exclusão.</p>
+	</div>
+
+	<div class="card border-0 shadow-sm">
+		<div class="card-body p-4">
+			<div class="alert alert-warning" role="alert">
+				Essa ação removerá permanentemente o motorista do cadastro. Motoristas com histórico de alocações não poderão ser excluídos.
+			</div>
+			<h2 class="h5 fw-semibold mb-3">Dados do motorista</h2>
+			<div class="row g-3 mb-4">
+				<div class="col-md-6"><span class="text-secondary small">Nome</span><p class="fw-semibold mb-0">@Model.Motorista.Nome</p></div>
+				<div class="col-md-6"><span class="text-secondary small">CNH</span><p class="fw-semibold mb-0">@Model.Motorista.CNH</p></div>
+				<div class="col-md-6"><span class="text-secondary small">Categoria</span><p class="fw-semibold mb-0">Categoria @Model.Motorista.CategoriaCNH</p></div>
+				<div class="col-md-6"><span class="text-secondary small">Validade</span><p class="fw-semibold mb-0">@Model.Motorista.ValidadeCNH.ToString("dd/MM/yyyy")</p></div>
+			</div>
+			<form method="post" asp-route-id="@Model.Motorista.Id">
+				<div class="d-flex justify-content-end gap-2">
+					<a asp-page="./Index" class="btn btn-light border">Cancelar</a>
+					<button type="submit" class="btn btn-danger">Confirmar exclusão</button>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>

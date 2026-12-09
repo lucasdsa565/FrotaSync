@@ -1,0 +1,43 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Início";
+}
+
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <span class="text-uppercase text-secondary fw-semibold small">Gestão de frota</span>
+        <h1 class="display-5 fw-bold">Bem-vindo ao FrotaSync</h1>
+        <p class="lead text-secondary">Sistema de controle operacional da frota.</p>
+    </div>
+
+    @if (User.IsInRole("Gestor de Frota"))
+    {
+        <div class="row g-3 justify-content-center">
+            <div class="col-md-4"><a asp-page="/VeiculoPages/Index" class="btn btn-outline-primary w-100 py-3">Veículos</a></div>
+            <div class="col-md-4"><a asp-page="/MotoristaPages/Index" class="btn btn-outline-primary w-100 py-3">Motoristas</a></div>
+            <div class="col-md-4"><a asp-page="/AlocacaoPages/Index" class="btn btn-outline-primary w-100 py-3">Alocações</a></div>
+            <div class="col-md-4"><a asp-page="/RelatorioPages/Index" class="btn btn-outline-secondary w-100 py-3">Relatórios</a></div>
+        </div>
+    }
+    else if (User.IsInRole("Operador/Mecânico"))
+    {
+        <div class="row g-3 justify-content-center">
+            <div class="col-md-4"><a asp-page="/ManutencaoPages/Index" class="btn btn-outline-primary w-100 py-3">Manutenções</a></div>
+            <div class="col-md-4"><a asp-page="/RelatorioPages/Index" class="btn btn-outline-secondary w-100 py-3">Relatórios</a></div>
+        </div>
+    }
+    else if (!User.Identity?.IsAuthenticated ?? true)
+    {
+        <div class="text-center">
+            <p class="text-secondary">Entre no sistema para acessar as funcionalidades protegidas.</p>
+            <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-primary px-4">Entrar</a>
+        </div>
+    }
+    else
+    {
+        <div class="text-center">
+            <p class="text-secondary">Sua conta ainda não possui um papel operacional.</p>
+        </div>
+    }
+</div>

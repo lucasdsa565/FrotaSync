@@ -1,0 +1,64 @@
+@page
+@model FrotaSync.Pages.MotoristaPages.EditModel
+
+@{
+	ViewData["Title"] = "Editar motorista";
+}
+
+<div class="container py-4">
+	<div class="d-flex justify-content-between align-items-center mb-4">
+		<div>
+			<span class="text-uppercase text-secondary fw-semibold small">Gestão de frota</span>
+			<h1 class="h3 fw-bold mb-1">Editar motorista</h1>
+			<p class="text-secondary mb-0">Atualize os dados do motorista.</p>
+		</div>
+		<a asp-page="./Index" class="btn btn-outline-secondary">Voltar</a>
+	</div>
+
+	<div class="card border-0 shadow-sm">
+		<div class="card-body p-4">
+			<form method="post">
+				<input type="hidden" asp-for="Id" />
+				<div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+				<div class="row g-3">
+					<div class="col-md-6">
+						<label asp-for="Input.Nome" class="form-label fw-semibold">Nome *</label>
+						<input asp-for="Input.Nome" class="form-control" />
+						<span asp-validation-for="Input.Nome" class="text-danger small"></span>
+					</div>
+					<div class="col-md-6">
+						<label asp-for="Input.CNH" class="form-label fw-semibold">CNH *</label>
+						<input asp-for="Input.CNH" class="form-control" />
+						<span asp-validation-for="Input.CNH" class="text-danger small"></span>
+					</div>
+					<div class="col-md-6">
+						<label asp-for="Input.CategoriaCNH" class="form-label fw-semibold">Categoria da CNH *</label>
+						<select asp-for="Input.CategoriaCNH" class="form-select">
+							<option value="">Selecione uma categoria</option>
+							<option value="A">A</option>
+							<option value="B">B</option>
+							<option value="AB">AB</option>
+							<option value="C">C</option>
+							<option value="D">D</option>
+							<option value="E">E</option>
+						</select>
+						<span asp-validation-for="Input.CategoriaCNH" class="text-danger small"></span>
+					</div>
+					<div class="col-md-6">
+						<label asp-for="Input.ValidadeCNH" class="form-label fw-semibold">Validade da CNH *</label>
+						<input asp-for="Input.ValidadeCNH" type="date" class="form-control" />
+						<span asp-validation-for="Input.ValidadeCNH" class="text-danger small"></span>
+					</div>
+				</div>
+				<div class="d-flex justify-content-end gap-2 mt-4">
+					<a asp-page="./Index" class="btn btn-light border">Cancelar</a>
+					<button type="submit" class="btn btn-primary px-4">Salvar alterações</button>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
+
+@section Scripts {
+	<partial name="_ValidationScriptsPartial" />
+}

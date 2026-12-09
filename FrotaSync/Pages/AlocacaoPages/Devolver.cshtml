@@ -1,0 +1,21 @@
+@page
+@model FrotaSync.Pages.AlocacaoPages.DevolverModel
+
+@{
+	ViewData["Title"] = "Devolver veículo";
+}
+
+<div class="container py-4">
+	<div class="mb-4"><span class="text-uppercase text-secondary fw-semibold small">Operação da frota</span><h1 class="h3 fw-bold mb-1">Devolver veículo</h1><p class="text-secondary mb-0">Informe a quilometragem final da utilização.</p></div>
+	<div class="card border-0 shadow-sm"><div class="card-body p-4">
+		<div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+		<p><strong>Veículo:</strong> @Model.Alocacao.Veiculo.Placa - @Model.Alocacao.Veiculo.Modelo</p>
+		<p><strong>Motorista:</strong> @Model.Alocacao.Motorista.Nome</p>
+		<p><strong>Quilometragem atual:</strong> @Model.Alocacao.Veiculo.Quilometragem.ToString("N0") km</p>
+			<form method="post" asp-route-id="@Model.Alocacao.Id">
+			<div class="mb-4"><label asp-for="Input.QuilometragemFinal" class="form-label fw-semibold">Quilometragem final (km) *</label><input asp-for="Input.QuilometragemFinal" type="number" class="form-control" min="0" /><span asp-validation-for="Input.QuilometragemFinal" class="text-danger small"></span></div>
+			<div class="d-flex justify-content-end gap-2"><a asp-page="./Index" class="btn btn-light border">Cancelar</a><button type="submit" class="btn btn-primary">Confirmar devolução</button></div>
+		</form>
+	</div></div>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

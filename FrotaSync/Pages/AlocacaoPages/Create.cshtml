@@ -1,0 +1,25 @@
+@page
+@model FrotaSync.Pages.AlocacaoPages.CreateModel
+
+@{
+	ViewData["Title"] = "Nova alocação";
+}
+
+<div class="container py-4">
+	<div class="d-flex justify-content-between align-items-center mb-4">
+		<div><span class="text-uppercase text-secondary fw-semibold small">Operação da frota</span><h1 class="h3 fw-bold mb-1">Nova alocação</h1><p class="text-secondary mb-0">Associe um motorista a um veículo disponível.</p></div>
+		<a asp-page="./Index" class="btn btn-outline-secondary">Voltar</a>
+	</div>
+	<div class="card border-0 shadow-sm"><div class="card-body p-4">
+		<form method="post">
+			<div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+			<div class="row g-3">
+				<div class="col-md-6"><label asp-for="Input.VeiculoId" class="form-label fw-semibold">Veículo *</label><select asp-for="Input.VeiculoId" class="form-select"><option value="">Selecione um veículo</option>@foreach (var veiculo in Model.VeiculosDisponiveis) { <option value="@veiculo.Id">@veiculo.Placa - @veiculo.Modelo</option> }</select><span asp-validation-for="Input.VeiculoId" class="text-danger small"></span></div>
+				<div class="col-md-6"><label asp-for="Input.MotoristaId" class="form-label fw-semibold">Motorista *</label><select asp-for="Input.MotoristaId" class="form-select"><option value="">Selecione um motorista</option>@foreach (var motorista in Model.Motoristas) { <option value="@motorista.Id">@motorista.Nome - CNH @motorista.CNH</option> }</select><span asp-validation-for="Input.MotoristaId" class="text-danger small"></span></div>
+			</div>
+			<div class="alert alert-light border mt-4">A data e hora de início serão registradas automaticamente no momento da confirmação.</div>
+			<div class="d-flex justify-content-end gap-2"><a asp-page="./Index" class="btn btn-light border">Cancelar</a><button type="submit" class="btn btn-primary">Confirmar alocação</button></div>
+		</form>
+	</div></div>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

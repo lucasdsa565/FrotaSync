@@ -1,0 +1,34 @@
+@page
+@model FrotaSync.Pages.RelatorioPages.IndexModel
+
+@{
+    ViewData["Title"] = "Relatórios";
+}
+
+<div class="container py-4">
+    <div class="mb-4">
+        <span class="text-uppercase text-secondary fw-semibold small">Gestão de frota</span>
+        <h1 class="h3 fw-bold mb-1">Relatórios</h1>
+        <p class="text-secondary mb-0">Consulte os indicadores e relatórios operacionais.</p>
+    </div>
+
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+    <div class="row g-3 mb-4">
+        <div class="col-sm-6 col-lg-3"><div class="card border-0 shadow-sm"><div class="card-body"><span class="text-secondary small fw-semibold">TOTAL DE VEÍCULOS</span><div class="h3 fw-bold mb-0 mt-2">@Model.TotalVeiculos</div></div></div></div>
+        <div class="col-sm-6 col-lg-3"><div class="card border-0 shadow-sm"><div class="card-body"><span class="text-secondary small fw-semibold">DISPONÍVEIS</span><div class="h3 fw-bold text-success mb-0 mt-2">@Model.VeiculosDisponiveis</div></div></div></div>
+        <div class="col-sm-6 col-lg-3"><div class="card border-0 shadow-sm"><div class="card-body"><span class="text-secondary small fw-semibold">EM USO</span><div class="h3 fw-bold text-primary mb-0 mt-2">@Model.VeiculosEmUso</div></div></div></div>
+        <div class="col-sm-6 col-lg-3"><div class="card border-0 shadow-sm"><div class="card-body"><span class="text-secondary small fw-semibold">EM MANUTENÇÃO</span><div class="h3 fw-bold text-warning-emphasis mb-0 mt-2">@Model.VeiculosEmManutencao</div></div></div></div>
+        <div class="col-sm-6 col-lg-3"><div class="card border-0 shadow-sm"><div class="card-body"><span class="text-secondary small fw-semibold">DISPONIBILIDADE</span><div class="h3 fw-bold mb-0 mt-2">@Model.PercentualDisponibilidade.ToString("N2")%</div></div></div></div>
+    </div>
+
+    <div class="card border-0 shadow-sm mb-4"><div class="card-body"><h2 class="h5 fw-semibold">Relatórios por período</h2><p class="text-secondary small">O período considera a data inicial inteira e termina no final da data final.</p><form method="get" class="row g-3 align-items-end"><div class="col-md-4"><label asp-for="DataInicial" class="form-label">Data inicial</label><input asp-for="DataInicial" type="date" max="@Model.DataMaximaInicial" class="form-control" /></div><div class="col-md-4"><label asp-for="DataFinal" class="form-label">Data final</label><input asp-for="DataFinal" type="date" class="form-control" /></div><div class="col-md-4"><button type="submit" class="btn btn-primary">Filtrar período</button><a asp-page="./Index" class="btn btn-light border ms-2">Limpar</a></div></form></div></div>
+
+    <div class="row g-4">
+        <div class="col-lg-6"><div class="card border-0 shadow-sm h-100"><div class="card-body"><h2 class="h5 fw-semibold">Alertas de CNH</h2><p class="text-secondary small">Vencidas ou com vencimento nos próximos 30 dias.</p>@if (!Model.MotoristasComCnhEmAlerta.Any()) { <p class="text-success mb-0">Nenhum alerta no momento.</p> } else { <ul class="list-group list-group-flush">@foreach (var motorista in Model.MotoristasComCnhEmAlerta) { <li class="list-group-item px-0 d-flex justify-content-between"><span>@motorista.Nome</span><span class="@(motorista.ValidadeCNH < DateTime.Today ? "text-danger" : "text-warning-emphasis")">@motorista.ValidadeCNH.ToString("dd/MM/yyyy")</span></li> } </ul> }</div></div></div>
+    </div>
+
+    @if (Model.DataInicial.HasValue && Model.DataFinal.HasValue)
+    {
+        <div class="row g-4 mt-1"><div class="col-lg-6"><div class="card border-0 shadow-sm"><div class="card-body"><h2 class="h5 fw-semibold">Alocações no período</h2><p class="text-secondary">@Model.AlocacoesNoPeriodo.Count registro(s).</p></div></div></div><div class="col-lg-6"><div class="card border-0 shadow-sm"><div class="card-body"><h2 class="h5 fw-semibold">Manutenções no período</h2><p class="text-secondary">@Model.ManutencoesNoPeriodo.Count registro(s).</p></div></div></div></div>
+    }
+</div>

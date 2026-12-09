@@ -1,0 +1,85 @@
+@page
+@model FrotaSync.Pages.VeiculoPages.EditModel
+
+@{
+    ViewData["Title"] = "Editar veículo";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <span class="text-uppercase text-secondary fw-semibold small">Gestão de frota</span>
+            <h1 class="h3 fw-bold mb-1">Editar veículo</h1>
+            <p class="text-secondary mb-0">Atualize as informações cadastrais do veículo.</p>
+        </div>
+
+        <a asp-page="./Index" class="btn btn-outline-secondary">Voltar</a>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+            <form method="post">
+                <input type="hidden" asp-for="Id" />
+
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                <h2 class="h5 fw-semibold mb-3">Informações do veículo</h2>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label asp-for="Input.Placa" class="form-label fw-semibold">Placa *</label>
+                        <input asp-for="Input.Placa" class="form-control text-uppercase" />
+                        <span asp-validation-for="Input.Placa" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Input.Modelo" class="form-label fw-semibold">Modelo *</label>
+                        <input asp-for="Input.Modelo" class="form-control" />
+                        <span asp-validation-for="Input.Modelo" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Input.Ano" class="form-label fw-semibold">Ano *</label>
+                        <input asp-for="Input.Ano" type="number" class="form-control" />
+                        <span asp-validation-for="Input.Ano" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Input.Quilometragem" class="form-label fw-semibold">Quilometragem (km) *</label>
+                        <input asp-for="Input.Quilometragem" type="number" class="form-control" />
+                        <span asp-validation-for="Input.Quilometragem" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Input.CategoriaExigida" class="form-label fw-semibold">Categoria mínima da CNH *</label>
+                        <select asp-for="Input.CategoriaExigida" class="form-select">
+                            <option value="">Selecione uma categoria</option>
+                            <option value="A">A</option>
+                            <option value="B">B</option>
+                            <option value="C">C</option>
+                            <option value="D">D</option>
+                            <option value="E">E</option>
+                        </select>
+                        <span asp-validation-for="Input.CategoriaExigida" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <div class="alert alert-light border mt-4">
+                    <strong>Status operacional:</strong>
+                    <p class="text-secondary small mb-0 mt-1">
+                        O status não pode ser alterado nesta tela. Ele é atualizado automaticamente pelas operações de alocação e manutenção.
+                    </p>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2">
+                    <a asp-page="./Index" class="btn btn-light border">Cancelar</a>
+                    <button type="submit" class="btn btn-primary px-4">Salvar alterações</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

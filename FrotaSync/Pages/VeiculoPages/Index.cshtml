@@ -1,0 +1,151 @@
+@page
+@model FrotaSync.Pages.VeiculoPages.IndexModel
+
+@{
+    ViewData["Title"] = "Veículos";
+}
+
+<div class="container py-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <span class="text-uppercase text-secondary fw-semibold small">Gestão de frota</span>
+            <h1 class="h3 fw-bold mb-1">Veículos</h1>
+            <p class="text-secondary mb-0">Consulte e gerencie os veículos cadastrados.</p>
+        </div>
+
+        <a asp-page="./Create" class="btn btn-primary px-3">
+            + Cadastrar veículo
+        </a>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-sm-6 col-lg-3">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <span class="text-secondary small fw-semibold">TOTAL DE VEÍCULOS</span>
+                    <div class="h3 fw-bold mb-0 mt-2">@Model.Veiculos.Count</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-3">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <span class="text-secondary small fw-semibold">DISPONÍVEIS</span>
+                    <div class="h3 fw-bold text-success mb-0 mt-2">
+                        @Model.Veiculos.Count(v => v.Status == FrotaSync.Models.Enums.StatusVeiculo.DISPONIVEL)
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-3">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <span class="text-secondary small fw-semibold">EM USO</span>
+                    <div class="h3 fw-bold text-primary mb-0 mt-2">
+                        @Model.Veiculos.Count(v => v.Status == FrotaSync.Models.Enums.StatusVeiculo.EM_USO)
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-3">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <span class="text-secondary small fw-semibold">EM MANUTENÇÃO</span>
+                    <div class="h3 fw-bold text-warning-emphasis mb-0 mt-2">
+                        @Model.VeiculosEmManutencao
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (TempData["Sucesso"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Sucesso"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
+        </div>
+    }
+
+    @if (TempData["Erro"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["Erro"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
+        </div>
+    }
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-0">
+            @if (!Model.Veiculos.Any())
+            {
+                <div class="text-center py-5 px-3">
+                    <h2 class="h5 fw-semibold">Nenhum veículo cadastrado</h2>
+                    <p class="text-secondary mb-3">Comece adicionando o primeiro veículo à frota.</p>
+                    <a asp-page="./Create" class="btn btn-primary">Cadastrar veículo</a>
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="ps-4">Placa</th>
+                                <th>Modelo</th>
+                                <th>Ano</th>
+                                <th>Quilometragem</th>
+                                <th>CNH exigida</th>
+                                <th>Status</th>
+                                <th class="text-end pe-4">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var veiculo in Model.Veiculos)
+                            {
+                                <tr>
+                                    <td class="ps-4 fw-semibold">@veiculo.Placa</td>
+                                    <td>@veiculo.Modelo</td>
+                                    <td>@veiculo.Ano</td>
+                                    <td>@veiculo.Quilometragem.ToString("N0") km</td>
+                                    <td>
+                                        <span class="badge bg-light text-dark border">
+                                            Categoria @veiculo.CategoriaExigida
+                                        </span>
+                                    </td>
+                                    <td>
+                                        @switch (veiculo.Status)
+                                        {
+                                            case FrotaSync.Models.Enums.StatusVeiculo.DISPONIVEL:
+                                                <span class="badge bg-success-subtle text-success">Disponível</span>
+                                                break;
+                                            case FrotaSync.Models.Enums.StatusVeiculo.EM_USO:
+                                                <span class="badge bg-primary-subtle text-primary">Em uso</span>
+                                                break;
+                                            case FrotaSync.Models.Enums.StatusVeiculo.EM_MANUTENCAO:
+                                                <span class="badge bg-warning-subtle text-warning-emphasis">Em manutenção</span>
+                                                break;
+                                        }
+                                    </td>
+                                    <td class="text-end pe-4">
+                                        <div class="d-inline-flex gap-2">
+                                            <a asp-page="./Details" asp-route-id="@veiculo.Id"
+                                               class="btn btn-sm btn-outline-secondary">Detalhes</a>
+                                            <a asp-page="./Edit" asp-route-id="@veiculo.Id"
+                                               class="btn btn-sm btn-outline-primary">Editar</a>
+                                            <a asp-page="./Delete" asp-route-id="@veiculo.Id"
+                                               class="btn btn-sm btn-outline-danger">Excluir</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+</div>

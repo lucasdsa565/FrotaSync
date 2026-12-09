@@ -1,0 +1,109 @@
+@page
+@model FrotaSync.Pages.VeiculoPages.DeleteModel
+
+@{
+    ViewData["Title"] = "Excluir veículo";
+}
+
+<div class="container py-4">
+    <div class="mb-4">
+        <span class="text-uppercase text-secondary fw-semibold small">Gestão de frota</span>
+        <h1 class="h3 fw-bold mb-1">Excluir veículo</h1>
+        <p class="text-secondary mb-0">
+            Confira os dados antes de confirmar a exclusão.
+        </p>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+
+            @if (Model.Veiculo.Status != FrotaSync.Models.Enums.StatusVeiculo.DISPONIVEL)
+            {
+                <div class="alert alert-danger" role="alert">
+                    <strong>Exclusão não permitida!</strong>
+                    <p class="mb-0 mt-1">
+                        Este veículo não está disponível. Somente veículos com status
+                        Disponível podem ser excluídos.
+                    </p>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-warning" role="alert">
+                    <strong>Atenção!</strong>
+                    Essa ação removerá permanentemente o veículo do cadastro.
+                </div>
+            }
+
+            <h2 class="h5 fw-semibold mb-3">Dados do veículo</h2>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                    <span class="text-secondary small">Placa</span>
+                    <p class="fw-semibold mb-0">@Model.Veiculo.Placa</p>
+                </div>
+
+                <div class="col-md-6">
+                    <span class="text-secondary small">Modelo</span>
+                    <p class="fw-semibold mb-0">@Model.Veiculo.Modelo</p>
+                </div>
+
+                <div class="col-md-6">
+                    <span class="text-secondary small">Ano</span>
+                    <p class="fw-semibold mb-0">@Model.Veiculo.Ano</p>
+                </div>
+
+                <div class="col-md-6">
+                    <span class="text-secondary small">Quilometragem</span>
+                    <p class="fw-semibold mb-0">
+                        @Model.Veiculo.Quilometragem.ToString("N0") km
+                    </p>
+                </div>
+
+                <div class="col-md-6">
+                    <span class="text-secondary small">Categoria mínima da CNH</span>
+                    <p class="fw-semibold mb-0">
+                        Categoria @Model.Veiculo.CategoriaExigida
+                    </p>
+                </div>
+
+                <div class="col-md-6">
+                    <span class="text-secondary small">Status</span>
+                    <p class="fw-semibold mb-0">
+                        @switch (Model.Veiculo.Status)
+                        {
+                            case FrotaSync.Models.Enums.StatusVeiculo.DISPONIVEL:
+                                <span class="badge bg-success-subtle text-success">Disponível</span>
+                                break;
+
+                            case FrotaSync.Models.Enums.StatusVeiculo.EM_USO:
+                                <span class="badge bg-primary-subtle text-primary">Em uso</span>
+                                break;
+
+                            case FrotaSync.Models.Enums.StatusVeiculo.EM_MANUTENCAO:
+                                <span class="badge bg-warning-subtle text-warning-emphasis">Em manutenção</span>
+                                break;
+                        }
+                    </p>
+                </div>
+            </div>
+
+            <hr />
+
+            <form method="post" asp-route-id="@Model.Veiculo.Id">
+                <div class="d-flex justify-content-end gap-2">
+                    <a asp-page="./Index" class="btn btn-light border">
+                        Cancelar
+                    </a>
+
+                    @if (Model.Veiculo.Status == FrotaSync.Models.Enums.StatusVeiculo.DISPONIVEL)
+                    {
+                        <button type="submit" class="btn btn-danger">
+                            Confirmar exclusão
+                        </button>
+                    }
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

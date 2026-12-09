@@ -1,0 +1,78 @@
+@page
+@model FrotaSync.Pages.VeiculoPages.DetailsModel
+
+@{
+    ViewData["Title"] = "Detalhes do veículo";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <span class="text-uppercase text-secondary fw-semibold small">Gestão de frota</span>
+            <h1 class="h3 fw-bold mb-1">Detalhes do veículo</h1>
+            <p class="text-secondary mb-0">Visualize as informações completas do veículo.</p>
+        </div>
+
+        <a asp-page="./Index" class="btn btn-outline-secondary">Voltar</a>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+                <div>
+                    <span class="text-secondary small fw-semibold">PLACA</span>
+                    <h2 class="h3 fw-bold mb-1">@Model.Veiculo.Placa</h2>
+                    <p class="text-secondary mb-0">@Model.Veiculo.Modelo</p>
+                </div>
+
+                @switch (Model.Veiculo.Status)
+                {
+                    case FrotaSync.Models.Enums.StatusVeiculo.DISPONIVEL:
+                        <span class="badge bg-success-subtle text-success fs-6">Disponível</span>
+                        break;
+                    case FrotaSync.Models.Enums.StatusVeiculo.EM_USO:
+                        <span class="badge bg-primary-subtle text-primary fs-6">Em uso</span>
+                        break;
+                    case FrotaSync.Models.Enums.StatusVeiculo.EM_MANUTENCAO:
+                        <span class="badge bg-warning-subtle text-warning-emphasis fs-6">Em manutenção</span>
+                        break;
+                }
+            </div>
+
+            <hr />
+
+            <h3 class="h5 fw-semibold mb-3">Dados do veículo</h3>
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <span class="text-secondary small">Modelo</span>
+                    <p class="fw-semibold mb-0">@Model.Veiculo.Modelo</p>
+                </div>
+
+                <div class="col-md-6">
+                    <span class="text-secondary small">Ano de fabricação</span>
+                    <p class="fw-semibold mb-0">@Model.Veiculo.Ano</p>
+                </div>
+
+                <div class="col-md-6">
+                    <span class="text-secondary small">Quilometragem</span>
+                    <p class="fw-semibold mb-0">@Model.Veiculo.Quilometragem.ToString("N0") km</p>
+                </div>
+
+                <div class="col-md-6">
+                    <span class="text-secondary small">Categoria mínima da CNH</span>
+                    <p class="fw-semibold mb-0">Categoria @Model.Veiculo.CategoriaExigida</p>
+                </div>
+            </div>
+
+            <hr />
+
+            <div class="d-flex justify-content-end gap-2">
+                <a asp-page="./Index" class="btn btn-light border">Voltar à listagem</a>
+                <a asp-page="./Edit" asp-route-id="@Model.Veiculo.Id" class="btn btn-primary">
+                    Editar veículo
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

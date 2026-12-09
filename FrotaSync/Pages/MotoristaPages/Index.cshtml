@@ -1,0 +1,73 @@
+@page
+@model FrotaSync.Pages.MotoristaPages.IndexModel
+
+@{
+	ViewData["Title"] = "Motoristas";
+}
+
+<div class="container py-4">
+	<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+		<div>
+			<span class="text-uppercase text-secondary fw-semibold small">Gestão de frota</span>
+			<h1 class="h3 fw-bold mb-1">Motoristas</h1>
+			<p class="text-secondary mb-0">Consulte e gerencie os motoristas cadastrados.</p>
+		</div>
+		<a asp-page="./Create" class="btn btn-primary px-3">+ Cadastrar motorista</a>
+	</div>
+
+	@if (TempData["Sucesso"] != null)
+	{
+		<div class="alert alert-success" role="alert">@TempData["Sucesso"]</div>
+	}
+	@if (TempData["Erro"] != null)
+	{
+		<div class="alert alert-danger" role="alert">@TempData["Erro"]</div>
+	}
+
+	<div class="card border-0 shadow-sm">
+		<div class="card-body p-0">
+			@if (!Model.Motoristas.Any())
+			{
+				<div class="text-center py-5 px-3">
+					<h2 class="h5 fw-semibold">Nenhum motorista cadastrado</h2>
+					<p class="text-secondary mb-3">Comece adicionando o primeiro motorista.</p>
+					<a asp-page="./Create" class="btn btn-primary">Cadastrar motorista</a>
+				</div>
+			}
+			else
+			{
+				<div class="table-responsive">
+					<table class="table table-hover align-middle mb-0">
+						<thead class="table-light">
+							<tr>
+								<th class="ps-4">Nome</th>
+								<th>CNH</th>
+								<th>Categoria</th>
+								<th>Validade da CNH</th>
+								<th class="text-end pe-4">Ações</th>
+							</tr>
+						</thead>
+						<tbody>
+							@foreach (var motorista in Model.Motoristas)
+							{
+								<tr>
+									<td class="ps-4 fw-semibold">@motorista.Nome</td>
+									<td>@motorista.CNH</td>
+									<td>Categoria @motorista.CategoriaCNH</td>
+									<td>@motorista.ValidadeCNH.ToString("dd/MM/yyyy")</td>
+									<td class="text-end pe-4">
+										<div class="d-inline-flex gap-2">
+											<a asp-page="./Details" asp-route-id="@motorista.Id" class="btn btn-sm btn-outline-secondary">Detalhes</a>
+											<a asp-page="./Edit" asp-route-id="@motorista.Id" class="btn btn-sm btn-outline-primary">Editar</a>
+											<a asp-page="./Delete" asp-route-id="@motorista.Id" class="btn btn-sm btn-outline-danger">Excluir</a>
+										</div>
+									</td>
+								</tr>
+							}
+						</tbody>
+					</table>
+				</div>
+			}
+		</div>
+	</div>
+</div>
